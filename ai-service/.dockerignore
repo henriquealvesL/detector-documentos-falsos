@@ -1,0 +1,11 @@
+# .dockerignore
+node_modules
+**/node_modules
+__pycache__
+**/__pycache__
+venv
+.env
+.git
+.vscode
+*.pyc
+static/reports/*.pdf

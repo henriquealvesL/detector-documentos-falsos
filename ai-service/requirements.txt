@@ -1,0 +1,29 @@
+# requirements.txt
+
+# Framework Web
+fastapi
+uvicorn[standard]
+python-multipart
+
+# IA e Visão Computacional
+ultralytics
+opencv-python-headless
+google-generativeai
+
+# Processamento de PDF e Imagens
+pdf2image
+fpdf
+pypdf
+pyzbar
+
+# Utilitários
+python-dotenv
+
+# Para extrair texto (OCR)
+pytesseract
+
+google-generativeai
+
+pypdf
+
+pyzbar

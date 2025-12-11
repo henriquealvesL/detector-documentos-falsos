@@ -1,0 +1,29 @@
+services:
+  # --- Backend ---
+  api:
+    build:
+      context: .  # Aponta para a pasta do backend
+      dockerfile: Dockerfile
+    container_name: ia_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app    # Hot-reload: altera no PC, reflete no Docker
+      - ./static:/app/static # Persiste os PDFs gerados
+    env_file:
+      - .env    # Aponta para onde está seu arquivo .env
+
+  # --- Frontend ---
+  web:
+    build:
+      context: ../frontend    # Aponta para a pasta do frontend
+      dockerfile: Dockerfile
+    container_name: ia_frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ../frontend/src:/app/src # Hot-reload do React
+    environment:
+      - CHOKIDAR_USEPOLLING=true # Correção para hot-reload no Windows/WSL/Linux
+    depends_on:
+      - api
