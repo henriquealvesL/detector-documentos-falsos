@@ -19,9 +19,6 @@ pyzbar
 # Utilitários
 python-dotenv
 
-# Para extrair texto (OCR)
-pytesseract
-
 google-generativeai
 
 pypdf
